@@ -1,0 +1,51 @@
+package com.cibertec.yachaytech.controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import com.cibertec.yachaytech.dto.RoleRequest;
+import com.cibertec.yachaytech.dto.RoleResponse;
+import com.cibertec.yachaytech.service.RoleService;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/roles")
+public class RoleController {
+
+    private final RoleService roleService;
+
+    public RoleController(RoleService roleService) {
+        this.roleService = roleService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<RoleResponse>> findAll() {
+        return ResponseEntity.ok(roleService.findAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<RoleResponse> findById(@PathVariable Long id) {
+        return ResponseEntity.ok(roleService.findById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity<RoleResponse> create(@Valid @RequestBody RoleRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(roleService.create(request));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<RoleResponse> update(@PathVariable Long id,
+                                               @Valid @RequestBody RoleRequest request) {
+        return ResponseEntity.ok(roleService.update(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        roleService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+}
